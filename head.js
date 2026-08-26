@@ -11,5 +11,10 @@ export default function ({ _, values }) {
       _("text", values.title);
     });
     _("link", { rel: "stylesheet", href: "public/style.css" });
+    _("link", {
+      rel: "icon",
+      type: "image/x-icon",
+      href: "/public/favicon.ico",
+    });
   });
 }

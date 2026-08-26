@@ -9,6 +9,10 @@ export default function () {
       template += attrs;
       return;
     }
+    if (typeof attrs === "function") {
+      children = attrs;
+      attrs = {};
+    }
     let attrsString = Object.entries(attrs || {})
       .map(([key, value]) => `${key}="${value}"`)
       .join(" ");

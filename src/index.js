@@ -1,17 +1,28 @@
+import Nav from "./partials/nav.js";
 export default function (_) {
-  _("header", {}, () => {
-    _("h1", {}, () => {
+  _("header", { class: "flex column justify-center items-center" }, () => {
+    _("h1", () => {
       _("text", "Joshua M. Hume");
     });
+    _("img", {
+      class: "rounded",
+      src: "public/android-chrome-192x192.png",
+      alt: "me",
+      width: 128,
+      height: 128,
+    });
   });
-  _("div", { class: "x", id: "y" }, () => {
-    _("article", { id: "hello" }, () => {
-      _("text", "hello");
-      _("div", {}, () => {
-        _("text", "hello2");
-        _("img", { src: "https://example.com/image.png" });
-        _("br");
-      });
+
+  Nav({ _ });
+  _("main", { class: "content" }, () => {
+    _("article", () => {
+      _("text", "Hello, my name is Joshua.");
+    });
+    _("article", () => {
+      _("text", "Hello, my name is Joshua.");
+    });
+    _("article", () => {
+      _("text", "Hello, my name is Joshua.");
     });
   });
 }
