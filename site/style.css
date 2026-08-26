@@ -1,0 +1,26 @@
+body {
+  font-family: monospace;
+  font-optical-sizing: auto;
+  font-style: normal;
+}
+
+ul {
+  list-style: none;
+  padding: 0;
+}
+
+.flex-center {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.flex {
+  display: flex;
+  gap: 1.2rem;
+}
+
+.text-sm {
+  font-size: 0.8rem;
+}
