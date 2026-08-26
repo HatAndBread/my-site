@@ -1,0 +1,15 @@
+export default function ({ _, values }) {
+  _("head", {}, () => {
+    _("meta", { charset: "UTF-8" });
+    _("meta", {
+      name: "viewport",
+      content: "width=device-width, initial-scale=1.0",
+    });
+    _("meta", { "http-equiv": "X-UA-Compatible", content: "ie=edge" });
+
+    _("title", {}, () => {
+      _("text", values.title);
+    });
+    _("link", { rel: "stylesheet", href: "public/style.css" });
+  });
+}

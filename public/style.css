@@ -1,0 +1,11 @@
+body {
+  font-family: monospace;
+}
+ul {
+  list-style-type: none;
+  padding: 0;
+}
+
+.flex {
+  display: flex;
+}
