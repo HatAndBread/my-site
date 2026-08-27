@@ -13,8 +13,26 @@ export default function () {
       children = attrs;
       attrs = {};
     }
+    if (typeof attrs === "string") {
+      template += `<${tagName}>${attrs}</${tagName}>`;
+      return;
+    }
     let attrsString = Object.entries(attrs || {})
-      .map(([key, value]) => `${key}="${value}"`)
+      .map(([key, value]) => {
+        let v = value;
+        if (
+          key === "style" &&
+          Object.getPrototypeOf(value || {}) === Object.prototype
+        ) {
+          v = Object.entries(value)
+            .map(
+              ([style, styleValue]) => `${camelToKebab(style)}: ${styleValue}`,
+            )
+            .join("; ");
+        }
+        if (typeof value === "boolean") return `${camelToKebab(key)}`;
+        return `${camelToKebab(key)}="${v}"`;
+      })
       .join(" ");
     attrsString = attrsString.length > 0 ? ` ${attrsString}` : "";
     if (isVoidTag(tagName)) {
@@ -22,7 +40,11 @@ export default function () {
       return;
     }
     template += `<${tagName}${attrsString}>`;
-    children?.();
+    if (typeof children === "string") {
+      template += children;
+    } else {
+      children?.();
+    }
     template += `</${tagName}>`;
   };
 
@@ -30,6 +52,10 @@ export default function () {
     _,
     getTemplate: () => template,
   };
+}
+
+function camelToKebab(str) {
+  return str.replace(/([a-z0-9])([A-Z])/g, "$1-$2").toLowerCase();
 }
 
 function isVoidTag(tag) {

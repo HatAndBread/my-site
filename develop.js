@@ -19,13 +19,9 @@ compile();
 
 execFile("npx", ["serve", BUILD, "-l", PORT]);
 
-fs.watch("src", { recursive: true }, () => {
+fs.watch(".", { recursive: true }, (_, filename) => {
+  if (filename?.startsWith("output/")) return;
   console.log("✅  Site changed, recompiling...");
-  clearTimeout(timer);
-  timer = setTimeout(compile, 1000);
-});
-fs.watch("public", { recursive: true }, () => {
-  console.log("✅  Public folder changed, recompiling...");
   clearTimeout(timer);
   timer = setTimeout(compile, 1000);
 });
