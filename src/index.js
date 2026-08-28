@@ -39,11 +39,7 @@ export default function (_) {
     });
   });
 
-  Nav(_, {
-    homeHref: "./",
-    musingsHref: "./musings",
-    projectsHref: "./projects",
-  });
+  Nav(_, meta.root);
 }
 
 const text = {
@@ -61,4 +57,5 @@ const text = {
 
 export const meta = {
   title: "Joshua M. Hume",
+  root: "./",
 };

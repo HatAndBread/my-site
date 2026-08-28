@@ -25,9 +25,8 @@ for (const pagePath of pagePaths) {
     throw new Error("module has no default export!");
   }
   const meta = module.meta;
-  console.log({ meta });
   const { _, getTemplate } = App();
-  Layout({ _, values: { meta }, children: maybeFunc });
+  Layout({ _, meta, children: maybeFunc });
 
   const result = getTemplate();
   const outputPath = srcPathToOutputPath(pagePath);

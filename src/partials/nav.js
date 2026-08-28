@@ -1,14 +1,14 @@
-export default function (_, { homeHref, musingsHref, projectsHref }) {
+export default function (_, root) {
   _("nav", () => {
     _("ul", { class: "flex gap-0-5 justify-center w-full unstyled-ul" }, () => {
       _("li", () => {
-        _("a", { href: homeHref, dataJa: ja.home, dataEn: en.home }, en.home);
+        _("a", { href: `${root}`, dataJa: ja.home, dataEn: en.home }, en.home);
       });
       _("li", () => {
         _(
           "a",
           {
-            href: projectsHref,
+            href: `${root}projects`,
             dataJa: ja.projects,
             dataEn: en.projects,
           },
@@ -18,7 +18,7 @@ export default function (_, { homeHref, musingsHref, projectsHref }) {
       _("li", () => {
         _(
           "a",
-          { href: musingsHref, dataJa: ja.musings, dataEn: en.musings },
+          { href: `${root}musings`, dataJa: ja.musings, dataEn: en.musings },
           en.musings,
         );
       });
