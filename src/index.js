@@ -1,13 +1,27 @@
 import Nav from "./partials/nav.js";
+import colors from "./utils/colors.js";
 
 export default function (_) {
   _("header", { class: "flex column justify-center items-center" }, () => {
-    _("h1", { dataJa: text.ja.title, dataEn: text.en.title }, text.en.title);
+    _(
+      "h1",
+      {
+        dataJa: text.ja.title,
+        dataEn: text.en.title,
+      },
+      text.en.title,
+    );
     _(
       "aside",
       {
-        class: "max-w-300 flex justify-center text",
-        style: { textAlign: "center", fontSize: "0.8rem" },
+        class: "flex justify-center text",
+        style: {
+          textAlign: "center",
+          fontSize: "0.8rem",
+          width: "600px",
+          maxWidth: "90vw",
+          margin: "1rem",
+        },
         dataJa: text.ja.aside,
         dataEn: text.en.aside,
       },
@@ -19,6 +33,9 @@ export default function (_) {
       alt: "me",
       width: 128,
       height: 128,
+      style: {
+        backgroundColor: colors.secondary,
+      },
     });
   });
 
@@ -34,7 +51,7 @@ const text = {
   ja: {
     title: "ヒューム・ジョシュア",
     aside:
-      "ソフトウェアエンジニア・元教師・テック業界アンチ・DIY好き、遅いランナー・さらに遅いサイクリスト・音痴なミュージシャン・地図作製者・頑張り中の父親",
+      "ソフトウェアエンジニア・元教師・テック業界アンチ・DIY好き・遅いランナー・さらに遅いサイクリスト・音痴なミュージシャン・地図作製者・頑張り中の父親",
   },
 };
 

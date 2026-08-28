@@ -41,7 +41,7 @@ function switchToLanguage(language) {
     [language]()
     .forEach((el) => {
       const text = el.dataset[language];
-      el.innerText = text;
+      el.innerHTML = text;
     });
 }
 

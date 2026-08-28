@@ -1,4 +1,5 @@
 import Nav from "../partials/nav.js";
+import Article from "./article.js";
 import musings from "./musings.js";
 
 export default function (_) {
@@ -7,7 +8,9 @@ export default function (_) {
     Nav(_);
   });
   _("main", { class: "content" }, () => {
-    musings.forEach((musing) => musing(_));
+    Object.values(musings).forEach((musing) => {
+      Article(_, musing);
+    });
   });
 }
 
