@@ -39,7 +39,11 @@ export default function (_) {
     });
   });
 
-  Nav(_);
+  Nav(_, {
+    homeHref: "./",
+    musingsHref: "./musings",
+    projectsHref: "./projects",
+  });
 }
 
 const text = {
