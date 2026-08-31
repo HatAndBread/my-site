@@ -26,13 +26,8 @@ for (const pagePath of pagePaths) {
   }
   const nesting = pagePath.split("/").length;
 
-  let root = "./";
-  if (nesting > 2) {
-    root = "";
-    for (let i = 0; i < nesting - 2; i++) {
-      root += "../";
-    }
-  }
+  const root =
+    nesting <= 2 ? "./" : [...new Array(nesting - 2)].map(() => "../").join("");
 
   const meta = module.meta;
   const { _, getTemplate } = App();
