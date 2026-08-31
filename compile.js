@@ -24,11 +24,8 @@ for (const pagePath of pagePaths) {
   if (typeof maybeFunc !== "function") {
     throw new Error("module has no default export!");
   }
-  const nesting = pagePath.split("/").length;
 
-  const root =
-    nesting <= 2 ? "./" : [...new Array(nesting - 2)].map(() => "../").join("");
-
+  const root = getRoot(pagePath);
   const meta = module.meta;
   const { _, getTemplate } = App();
   Layout({ _, meta, children: maybeFunc, root });
@@ -59,4 +56,12 @@ function getDirectories(srcpath) {
 
 function getJsIndexFiles(srcpath) {
   return fs.readdirSync(srcpath).filter((file) => file === "index.js");
+}
+
+function getRoot(pagePath) {
+  const nesting = pagePath.split("/").length;
+
+  return nesting <= 2
+    ? "./"
+    : [...new Array(nesting - 2)].map(() => "../").join("");
 }
