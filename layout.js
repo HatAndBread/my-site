@@ -2,10 +2,10 @@ import Head from "./head.js";
 import LanguageSwitcher from "./src/partials/language-switcher.js";
 import colors from "./src/utils/colors.js";
 
-export default function ({ _, meta, children }) {
+export default function ({ _, meta, children, root }) {
   _("doctype");
   _("html", { lang: "en", style: { fontSize: "14px" } }, () => {
-    Head({ _, meta });
+    Head({ _, meta, root });
     _(
       "body",
       {
@@ -17,8 +17,8 @@ export default function ({ _, meta, children }) {
         },
       },
       () => {
-        LanguageSwitcher(_, meta.root);
-        children(_);
+        LanguageSwitcher(_, root);
+        children(_, { root });
       },
     );
   });

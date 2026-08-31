@@ -24,9 +24,19 @@ for (const pagePath of pagePaths) {
   if (typeof maybeFunc !== "function") {
     throw new Error("module has no default export!");
   }
+  const nesting = pagePath.split("/").length;
+
+  let root = "./";
+  if (nesting > 2) {
+    root = "";
+    for (let i = 0; i < nesting - 2; i++) {
+      root += "../";
+    }
+  }
+
   const meta = module.meta;
   const { _, getTemplate } = App();
-  Layout({ _, meta, children: maybeFunc });
+  Layout({ _, meta, children: maybeFunc, root });
 
   const result = getTemplate();
   const outputPath = srcPathToOutputPath(pagePath);

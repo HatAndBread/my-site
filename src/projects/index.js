@@ -1,9 +1,9 @@
 import Nav from "../partials/nav.js";
 
-export default function (_) {
+export default function (_, { root }) {
   _("header", { class: "flex column justify-center items-center" }, () => {
     _("h1", { dataJa: ja.title, dataEn: en.title }, en.title);
-    Nav(_, meta.root);
+    Nav(_, root);
   });
 }
 
@@ -17,5 +17,4 @@ const ja = {
 
 export const meta = {
   title: "Projects - Joshua M. Hume",
-  root: "../",
 };

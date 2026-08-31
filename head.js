@@ -1,4 +1,4 @@
-export default function ({ _, meta }) {
+export default function ({ _, meta, root }) {
   _("head", {}, () => {
     _("meta", { charset: "UTF-8" });
     _("meta", {
@@ -10,7 +10,7 @@ export default function ({ _, meta }) {
     _("title", {}, () => {
       _("text", meta.title);
     });
-    _("link", { rel: "stylesheet", href: `${meta.root}public/style.css` });
+    _("link", { rel: "stylesheet", href: `${root}public/style.css` });
     _("link", {
       rel: "icon",
       type: "image/x-icon",

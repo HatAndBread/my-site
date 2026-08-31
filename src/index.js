@@ -1,7 +1,7 @@
 import Nav from "./partials/nav.js";
 import colors from "./utils/colors.js";
 
-export default function (_) {
+export default function (_, { root }) {
   _("header", { class: "flex column justify-center items-center" }, () => {
     _(
       "h1",
@@ -39,7 +39,7 @@ export default function (_) {
     });
   });
 
-  Nav(_, meta.root);
+  Nav(_, root);
 }
 
 const text = {
@@ -57,5 +57,4 @@ const text = {
 
 export const meta = {
   title: "Joshua M. Hume",
-  root: "./",
 };

@@ -2,10 +2,10 @@ import Nav from "../partials/nav.js";
 import Article from "./article.js";
 import musings from "./musings.js";
 
-export default function (_) {
+export default function (_, { root }) {
   _("header", { class: "flex column justify-center items-center" }, () => {
     _("h1", { dataJa: ja.title, dataEn: en.title }, en.title);
-    Nav(_, meta.root);
+    Nav(_, root);
   });
   _("main", { class: "content" }, () => {
     Object.values(musings).forEach((musing) => {
@@ -24,5 +24,4 @@ const ja = {
 
 export const meta = {
   title: "Musings - Joshua M. Hume",
-  root: "../",
 };
