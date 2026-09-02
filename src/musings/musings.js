@@ -27,7 +27,13 @@ function musingsAsHtml() {
         `./src/musings/articles/${file}`,
         "utf8",
       );
-      const html = marked(markdown);
+      const html = marked(markdown)
+        .replaceAll("&", "&amp;")
+        .replaceAll('"', "&quot;")
+        .replaceAll("<", "&lt;")
+        .replaceAll(">", "&gt;");
+
+      console.log({ html });
       const title = file
         .split(".")
         .shift()
