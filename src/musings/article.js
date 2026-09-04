@@ -56,7 +56,8 @@ export default function (_, musing) {
             dataJa: musing.ja.html,
             dataEn: musing.en.html,
             style: {
-              marginTop: "1rem",
+              marginTop: "0.5rem",
+              padding: "0.5rem",
             },
           },
           musing.en.html,

@@ -25,6 +25,11 @@
   --black: #000000;
 }
 
+code {
+  background-color: var(--muted);
+  color: var(--white);
+}
+
 a {
   text-decoration: none;
   color: var(--primary);
